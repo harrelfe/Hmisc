@@ -5,6 +5,7 @@
 src/*.o
 src/*.so
 src/*.dll
+inst/tests/*.out
 Hmisc.Rproj
 publish
 .DS_Store

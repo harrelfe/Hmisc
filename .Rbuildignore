@@ -3,6 +3,7 @@ www
 \.git
 \.gitignore
 src/\.gitignore
+inst/tests/*.out
 \.gitattributes
 \.Rhistory
 R/\.Rhistory

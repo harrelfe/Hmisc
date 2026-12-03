@@ -37,12 +37,18 @@ ordGroupBoot <- function(y, B=0, m=7:min(15, floor(n / 3)),
       }
       next
     }
-    yru <- unique(yr)
+    # Check coverage using only non-NA values; NAs are kept in the result
+    yrn <- yr[! is.na(yr)]
+    yru <- unique(yrn)
+    covered <- TRUE
     for(i in 1 : B) {
-      yb <- sample(yr, replace=TRUE)
-      if(! all(yru %in% yb)) break
+      yb <- sample(yrn, replace=TRUE)
+      if(! all(yru %in% yb)) {
+        covered <- FALSE
+        break
+      }
     }
-    if(i == B) {
+    if(covered) {
       if(pr) cat('Minimum m:', mm, '\n')
       return(if(what == 'm') mm else yr)
     }

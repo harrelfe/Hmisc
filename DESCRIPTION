@@ -1,6 +1,6 @@
 Package: Hmisc
 Version: 5.3-2
-Date: 2026-12-01
+Date: 2026-12-03
 Title: Harrell Miscellaneous
 Authors@R:
     c(person(given   = "Frank E",
@@ -28,4 +28,4 @@ License: GPL (>= 2)
 LazyLoad: Yes
 URL: https://hbiostat.org/R/Hmisc/
 Encoding: UTF-8
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2

@@ -207,11 +207,11 @@ cutGn <- function(x, m, what=c('mean', 'factor', 'summary', 'cuts', 'function'),
   # G is in sorted order, and each group is a contiguous run of s.
   # Get group statistics from the run boundaries instead of tapply.
   ng   <- G[n]
-  ge   <- c(which(G[-1L] != G[-n]), n)   # last position of each group in s
-  gs   <- c(1L, ge[-ng] + 1L)            # first position of each group in s
+  cnt  <- tabulate(G, ng)                # size of each group
+  ge   <- cumsum(cnt)                    # last position of each group in s
+  gs   <- ge - cnt + 1L                  # first position of each group in s
   ymin <- s[gs]
   ymax <- s[ge]
-  cnt  <- ge - gs + 1L
 
   if(what == 'cuts') return(unique(c(ymin, ymax[ng])))
 

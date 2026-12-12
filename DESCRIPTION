@@ -1,6 +1,6 @@
 Package: Hmisc
-Version: 5.3-2
-Date: 2026-12-03
+Version: 5.3-3
+Date: 2026-12-12
 Title: Harrell Miscellaneous
 Authors@R:
     c(person(given   = "Frank E",

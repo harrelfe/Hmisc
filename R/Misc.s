@@ -1819,7 +1819,19 @@ rendHTML <- function(x, html=TRUE) {
     o  <- tempfile(fileext='.html')
     cat('---\ntitle: ""\npagetitle: x\noutput: html_document\n---\n',
         x, '\n', sep='', file=tf)
-    rmarkdown::render(tf, output_file=o, quiet=TRUE)
+    ## rmarkdown passes --mathjax to pandoc, which recent pandoc (e.g. 3.14) flags
+    ## as deprecated.  Turn off rmarkdown's MathJax, give pandoc
+    ## --math-method=mathjax, and load MathJax 3 from the CDN
+    ## (data-external keeps pandoc from embedding the 1MB script)
+    hd <- tempfile(fileext='.html')
+    cat('<script id="MathJax-script" data-external="1" async ',
+        'src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">',
+        '</script>\n', sep='', file=hd)
+    rmarkdown::render(tf, output_file=o, quiet=TRUE,
+                      output_options=list(math_method=NULL,
+                                          pandoc_args='--math-method=mathjax',
+                                          includes=list(in_header=hd)))
+    unlink(c(tf, hd))
     x <- readLines(o)
   }
    ## The following has prettier output for model fits than the kableExtra method

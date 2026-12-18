@@ -1,5 +1,5 @@
-Changes in version 5.3-3 (2026-12-13)
-   * cutGn: improved algorithm for summarizing intervals
+Changes in version 5.3-3 (2026-12-18)
+   * cutGn: improved algorithm for summarizing intervals and added what='min'
    * compactFunction: new function that truncates a function's environment and throws an error if the function is not self-contained.  Used for storing functions in fit objects in rms and rmsb for example.
    * rendHTML: when not in knitr and converting R Markdown to HTML (e.g., latex(fit) with options(prType='html') shown in the RStudio/Positron Viewer), no longer triggers pandoc's "Deprecated: --mathjax" warning (recent pandoc, e.g. 3.14).  Math is now rendered with MathJax 3 loaded from the jsdelivr CDN instead of MathJax 2, so hats over Greek letters are centered as in Quarto output.
    * string.break.line: non-character input (e.g., numbers) is now converted to character instead of giving an error.  string.break.line and string.bounding.box are now always defined (removed old S-Plus exists() guards that left them undefined under devtools::load_all when Hmisc was already attached)

@@ -150,7 +150,7 @@ cut2 <- function(x, cuts, m=150, g, levels.mean=FALSE, digits, minmax=TRUE,
   y
 }
 
-cutGn <- function(x, m, what=c('mean', 'factor', 'summary', 'cuts', 'function'),
+cutGn <- function(x, m, what=c('mean', 'min', 'factor', 'summary', 'cuts', 'function'),
                   rcode=FALSE) {
   what  <- match.arg(what) 
   notna <- which(! is.na(x))
@@ -224,6 +224,11 @@ cutGn <- function(x, m, what=c('mean', 'factor', 'summary', 'cuts', 'function'),
   # avoids a second sort)
   Go     <- integer(n)
   Go[io] <- G
+
+  if(what == 'min') {
+    x[notna] <- ymin[Go]
+    return(x)
+  }
 
   if(what %in% c('mean', 'function')) {
     smean    <- as.vector(rowsum(s, G, reorder=FALSE)) / cnt

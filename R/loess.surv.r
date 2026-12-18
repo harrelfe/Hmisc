@@ -27,6 +27,10 @@
 #' probabilities rather than cumulative incidences, and curtails estimates to
 #' lie in \eqn{[0, 1]}.
 #'
+#' The estimate is of \eqn{S(u) = P(T > u)}: events at exactly `u` are
+#' counted as having occurred by `u`, and observations censored at exactly
+#' `u` are treated as surviving beyond `u`.
+#'
 #' `NA`s are excluded from `x` and `S` before calculations commence.
 #'
 #' @param x Numeric vector, the predictor to be smoothed against.
@@ -88,7 +92,9 @@ loess.surv <- function(x, S, u,
   y <- S[, 1]                               # Obtain event times
   e <- S[, 2]                               # Obtain event indicators
   y.u <- pmin(y, u)                         # Observed event times at time u
-  e.u <- e * (y < u)                        # Event indicators at time u
+  # Claude Opus 5.5 2026-12-18          2 lines
+  # Events at u count, so 1 - result estimates S(u) = P(T > u), not P(T >= u)
+  e.u <- e * (y <= u)                       # Event indicators at time u
   e.cens.u <- (1 - e) * (y < u)             # Indicators of censoring at time u
   form <- as.formula(paste('survival::Surv(y.u, e.cens.u)', deparse(formula.cens)))
   G <- survival::coxph(form)                # Fit censoring model G

@@ -79,6 +79,10 @@ Relative to the original function, this version returns estimated survival
 probabilities rather than cumulative incidences, and curtails estimates to
 lie in \eqn{[0, 1]}.
 
+The estimate is of \eqn{S(u) = P(T > u)}: events at exactly `u` are
+counted as having occurred by `u`, and observations censored at exactly
+`u` are treated as surviving beyond `u`.
+
 `NA`s are excluded from `x` and `S` before calculations commence.
 }
 \examples{

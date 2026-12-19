@@ -20,3 +20,8 @@ x <- c(3.7,3.3,3.5,2.8)
 wt <- c(5,  5,  4,  1)/15
 wtd.mean(x, wt)
 wtd.var(x, wt)
+
+x <- c("01", "01", "1", "02")
+tab <- wtd.table(x, c(1, 2, 8, 4))
+stopifnot(identical(tab$x, sort(unique(x))),
+          all(tab$sum.of.weights[match(c("01", "1", "02"), tab$x)] == c(3, 8, 4)))

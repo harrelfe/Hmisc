@@ -11,8 +11,9 @@ mvrnorm <- function(n, p = 1, u = rep(0, p), S = diag(p)) {
   t(u + t(chol(S)) %*% Z)
 }
 
+set.seed(1)
 XZ <- mvrnorm(1000, 2, mvector, msigma)
-              
+
 U <- rnorm(1000)
 Y <- XZ[,1]+XZ[,2]+U
 summary(lm(Y ~ XZ))
@@ -34,7 +35,7 @@ summary(lm(Y ~ X + Zna))
 #w <- aregImpute(~monotone(Y)+monotone(X)+monotone(Zna))
 #w <- aregImpute(~I(Y)+I(X)+I(Zna),fweight=.75)
 w <- aregImpute(~monotone(Y)+monotone(X)+monotone(Zna), n.impute=5,
-                type='regression') 
+                type='regression')
 
 plot(w)
 Ecdf(Zna, add=T, col='red')
@@ -85,7 +86,7 @@ ols(y1 ~ x1MARx + x2)
 
 # MAR on x: 3 approaches; CC, MI with X, MI with X+Y
 
-g <- aregImpute(~I(y1) + I(x1MARx) + I(x2), n.impute=5, data=d, pr=F, 
+g <- aregImpute(~I(y1) + I(x1MARx) + I(x2), n.impute=5, data=d, pr=F,
     type=c('pmm','regression')[1], match='closest', plotTrans=TRUE)
 plot(g)
 Ecdf(x1,     add=TRUE, col='red',q=.5)

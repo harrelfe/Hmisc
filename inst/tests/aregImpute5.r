@@ -2,11 +2,9 @@
 
 require(rms)
 if(FALSE) {
-require(rms)
-
 ## simulate competing risk data with 2 predictors
 set.seed(115)
-dat1<- crisk.sim(n=2000, foltime=200, dist.ev=c("weibull","weibull"), anc.ev=c(0.8,0.9), beta0.ev=c(2,2), dist.cens="weibull", 
+dat1<- crisk.sim(n=2000, foltime=200, dist.ev=c("weibull","weibull"), anc.ev=c(0.8,0.9), beta0.ev=c(2,2), dist.cens="weibull",
                  anc.cens=1,beta0.cens=1, z=NULL, beta=list(c(-0.69,0), c(-0.35, -0.5)), x=list(c("bern", 0.3), c("bern", 0.6)), nsit=2)
 
 dat1$event<-factor(ifelse(is.na(dat1$cause), 0, dat1$cause))
@@ -16,7 +14,7 @@ dat1$x.1<-factor(dat1$x.1)
 ## set some predictor data to missing
 miss1<-rbinom(2000, 1, .15)
 miss2<-rbinom(2000, 1, .05)
-  
+
 dat1[miss1==1,]$x<-NA
 dat1[miss2==1,]$x.1<-NA
 
@@ -41,6 +39,7 @@ mod.fg <-
 # Problem: fgwt is in data created by dtrans, not in dat1
 }
 
+set.seed(1)
 x <- runif(10)
 y <- runif(10)
 x[1] <- NA

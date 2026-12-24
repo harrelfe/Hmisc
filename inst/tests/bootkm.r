@@ -1,5 +1,6 @@
 require(Hmisc)
 require(survival)
+set.seed(1)
 yrs <- runif(30, 0, 10)
 ev  <- sample(0:1, 30, TRUE)
 w <- bootkm(Surv(yrs, ev), times=5)

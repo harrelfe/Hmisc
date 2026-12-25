@@ -82,6 +82,7 @@ bpower.sim <- function(p1, p2, odds.ratio, percent.reduction, n, n1, n2,
   d1 <- rbinom(nsim, n1, p1)
   d2 <- rbinom(nsim, n2, p2)
   chisq <- n*(d1*(n2-d2)-(n1-d1)*d2)^2/(d1+d2)/(n-d1-d2)/n1/n2
+  chisq[is.na(chisq)] <- 0   # no events, or all events, in both groups
   power <- mean(chisq>chi2)
   se <- sqrt(power*(1-power)/nsim)
   c(Power=power,Lower=power-1.96*se,Upper=power+1.96*se)

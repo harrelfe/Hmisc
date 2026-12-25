@@ -54,10 +54,12 @@ ciapower <- function(tref,
   ## Find probability that a subject will have her event observed during
   ## the study, for all groups
   tmax <- tmin+accrual
-  p1c <- 1-1/accrual/lam1c*(exp(-tmin*lam1c)-exp(-tmax*lam1c))
-  p2c <- 1-1/accrual/lam2c*(exp(-tmin*lam2c)-exp(-tmax*lam2c))
-  p1i <- 1-1/accrual/lam1i*(exp(-tmin*lam1i)-exp(-tmax*lam1i))
-  p2i <- 1-1/accrual/lam2i*(exp(-tmin*lam2i)-exp(-tmax*lam2i))
+  pevent <- function(lam) if(accrual==0) 1-exp(-lam*tmin) else
+              1-1/accrual/lam*(exp(-tmin*lam)-exp(-tmax*lam))
+  p1c <- pevent(lam1c)
+  p2c <- pevent(lam2c)
+  p1i <- pevent(lam1i)
+  p2i <- pevent(lam2i)
 
   if(pr) {
     p <- cbind(c(p1c,p2c), c(p1i,p2i))

@@ -1,5 +1,6 @@
 Changes in version 5.3-3 (2026-12-24)
    * loess.surv: events at exactly u are now counted as having occurred by u, so the estimate is of S(u) = P(T > u) as intended; previously it was P(T >= u), which differs when there are events at u (e.g., discrete or binned times).  This affects rms::val.surv(method='loess') and rms::calibrate.orm.
+   * gbayesMixPredNoData: the returned function failed because no distribution was set; it now works and uses the predictive variance (prior variance + variance of the statistic)
    * cutGn: improved algorithm for summarizing intervals and added what='min'
    * compactFunction: new function that truncates a function's environment and throws an error if the function is not self-contained.  Used for storing functions in fit objects in rms and rmsb for example.
    * rendHTML: when not in knitr and converting R Markdown to HTML (e.g., latex(fit) with options(prType='html') shown in the RStudio/Positron Viewer), no longer triggers pandoc's "Deprecated: --mathjax" warning (recent pandoc, e.g. 3.14).  Math is now rendered with MathJax 3 loaded from the jsdelivr CDN instead of MathJax 2, so hats over Greek letters are centered as in Quarto output.

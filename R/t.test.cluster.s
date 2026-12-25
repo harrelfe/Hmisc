@@ -69,13 +69,15 @@ t.test.cluster <- function(y, cluster, group, conf.int=.95)
   
   df.mse <- sum(n)-sum(nc)
   mse <- (ssw1+ssw2)/df.mse
-  na <- (sum(n)-(sum(m1^2)/n[1]+sum(m2^2)/n[2]))/(sum(nc)-1)
+  na <- (sum(n)-(sum(m1^2)/n[1]+sum(m2^2)/n[2]))/(sum(nc)-2)
   rho <- (msc-mse)/(msc+(na-1)*mse)
   r <- max(rho, 0)
   C1 <- sum(m1*(1+(m1-1)*r))/n[1]
   C2 <- sum(m2*(1+(m2-1)*r))/n[2]
-  v <- mse*(C1/n[1]+C2/n[2])
-  v.unadj <- mse*(1/n[1]+1/n[2])
+  ## Total variance: within + among cluster components
+  s2 <- mse + max((msc-mse)/na, 0)
+  v <- s2*(C1/n[1]+C2/n[2])
+  v.unadj <- s2*(1/n[1]+1/n[2])
   de <- v/v.unadj
   dif <- diff(bar)
   se <- sqrt(v)

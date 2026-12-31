@@ -11,7 +11,7 @@
 #' caption), `scap` (character string containing short figure caption for
 #' the table of figures).
 #'
-#' As of this version, `knitrSet` also supports `lang='typst'`, targeting
+#' `knitrSet` also supports `lang='typst'`, targeting
 #' a direct `knitr` -> Typst -> PDF pipeline made possible by `knitr`'s
 #' preliminary native Typst support (files with extension `.Rtyp`; see
 #' `knitr::render_typst()` and `knitr::pat_typst()`). Because that support
@@ -60,10 +60,11 @@
 #'   as PDF/A, embedded PDF images are not supported by Typst and `dev`
 #'   should be overridden to `'svg'` (ideally produced via the `svglite`
 #'   package rather than base R's `svg()` device) instead.
-#' @param messages By default warning and other messages such as those
+#' @param messages By default messages such as those
 #'   from loading packages are sent to file `'messages.txt'` in the
 #'   current working directory. You can specify `messages='console'` to
 #'   send them directly to the console.
+#' @param warnings By default warnings go to the console.  Specify `warnings='messages'` to instead have warnings go where `messages` goes.
 #' @param width text output width for R code and output
 #' @param decinline number of digits to the right of the decimal point to
 #'   round numeric values appearing inside `Sexpr`/inline R expressions
@@ -128,6 +129,7 @@ knitrSet <-
                               typst    = 'pdf'),
            tidy=FALSE, error=FALSE,
            messages=c('messages.txt', 'console'),
+           warnings = c("console", "messages"),
            width=61, decinline=5, size=NULL, cache=FALSE,
            echo=TRUE, results='markup', capfile=NULL,
            lang=c('latex','markdown','blogdown','quarto','typst')) {
@@ -135,6 +137,7 @@ knitrSet <-
   if(! requireNamespace('knitr')) stop('knitr package not available')
 
   messages <- match.arg(messages)
+  warnings <- match.arg(warnings)
   lang     <- match.arg(lang)
   options(knitrSet.lang = lang)
   bd       <- lang %in% c('blogdown', 'quarto')
@@ -167,13 +170,14 @@ knitrSet <-
         call. = FALSE)
   }
 
-  if(messages != 'console') {
+  if(messages != 'console' | warnings != 'console') {
     unlink(messages) # Start fresh with each run
     hook_log = function(x, options) cat(x, file=messages, append=TRUE)
-    knitr::knit_hooks$set(warning = hook_log, message = hook_log)
+    if (messages != "console") knitr::knit_hooks$set(message = hook_log)
+    if (warnings != "console") knitr::knit_hooks$set(warning = hook_log)
   }
-  else
-    knitr::opts_chunk$set(message=FALSE, warning=FALSE)
+#  else
+#    knitr::opts_chunk$set(message=FALSE, warning=FALSE)
 
   if(length(size)) knitr::opts_chunk$set(size = size)
   ## For htmlcap see http://stackoverflow.com/questions/15010732

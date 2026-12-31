@@ -20,6 +20,7 @@ knitrSet(
   tidy = FALSE,
   error = FALSE,
   messages = c("messages.txt", "console"),
+  warnings = c("console", "messages"),
   width = 61,
   decinline = 5,
   size = NULL,
@@ -64,10 +65,12 @@ as PDF/A, embedded PDF images are not supported by Typst and `dev`
 should be overridden to `'svg'` (ideally produced via the `svglite`
 package rather than base R's `svg()` device) instead.}
 
-\item{messages}{By default warning and other messages such as those
+\item{messages}{By default messages such as those
 from loading packages are sent to file `'messages.txt'` in the
 current working directory. You can specify `messages='console'` to
 send them directly to the console.}
+
+\item{warnings}{By default warnings go to the console.  Specify `warnings='messages'` to instead have warnings go where `messages` goes.}
 
 \item{width}{text output width for R code and output}
 
@@ -111,7 +114,7 @@ caption), `scap` (character string containing short figure caption for
 the table of figures).
 }
 \details{
-As of this version, `knitrSet` also supports `lang='typst'`, targeting
+`knitrSet` also supports `lang='typst'`, targeting
 a direct `knitr` -> Typst -> PDF pipeline made possible by `knitr`'s
 preliminary native Typst support (files with extension `.Rtyp`; see
 `knitr::render_typst()` and `knitr::pat_typst()`). Because that support

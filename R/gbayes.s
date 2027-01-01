@@ -97,22 +97,17 @@ gbayesMixPredNoData <- function(mix=NA, d0=NA, v0=NA, d1=NA, v1=NA,
                                 what=c('density','cdf')) {
   what <- match.arg(what)
   g <- function(delta, v, mix, d0, v0, d1, v1, dist) {
-    if(mix==1) {
-      pv <- 1/(1 / v0 + 1 / v)
-      dist(delta, d0, sqrt(pv))
-    } else if(mix == 0) {
-      pv <- 1/(1 / v1 + 1 / v)
-      dist(delta, d1, sqrt(pv))
-    } else {
-      pv0 <- 1/(1 / v0 + 1 / v)
-      pv1 <- 1/(1 / v1 + 1 / v)
-      mix       * dist(delta, d0, sqrt(pv0)) +
-        (1-mix) * dist(delta, d1, sqrt(pv1))
-    }
+    # Marginal variance = prior variance + variance of the statistic
+    if(mix==1) dist(delta, d0, sqrt(v0 + v))
+    else if(mix == 0) dist(delta, d1, sqrt(v1 + v))
+    else
+      mix       * dist(delta, d0, sqrt(v0 + v)) +
+        (1-mix) * dist(delta, d1, sqrt(v1 + v))
   }
 
   formals(g) <- list(delta=numeric(0), v=NA, mix=mix, d0=d0, v0=v0,
-                     d1=d1, v1=v1, dist=NA)
+                     d1=d1, v1=v1,
+                     dist=switch(what, density=dnorm, cdf=pnorm))
   g
 }
 
